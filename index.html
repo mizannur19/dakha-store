@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ঢাকা (Dakha) — আধুনিক অনলাইন শপ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-alt: #18181b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --border: #27272a;
+      --card-bg: #121215;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* নেভিগেশন */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    button.icon-btn {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    button.icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* হিরো ব্যানার */
+    .hero {
+      padding: 4.5rem 5%;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(20, 184, 166, 0.04));
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 0.8rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* সেকশনসমূহ */
+    section {
+      padding: 4.5rem 5%;
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* বিজ্ঞাপন ব্যানার */
+    .ad-section {
+      padding: 2rem 5%;
+    }
+
+    .ad-banner {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ad-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    /* পণ্য তালিকা */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-info h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    /* আমাদের সম্পর্কে */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-grid img {
+      width: 100%;
+      border-radius: 12px;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    /* ছবির গ্যালারি */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+    }
+
+    /* যোগাযোগ ফর্ম */
+    .contact-form {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .checkout-form input,
+    .checkout-form select,
+    .checkout-form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* কার্ট ড্রয়ার */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -410px;
+      width: 390px;
+      max-width: 95vw;
+      height: 100vh;
+      background: var(--card-bg);
+      border-left: 1px solid var(--border);
+      padding: 1.5rem;
+      z-index: 200;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-items {
+      max-height: 210px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .order-summary {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- হেডার -->
+  <header>
+    <a href="#" class="logo">ঢাকা (DAKHA)</a>
+    <nav>
+      <a href="#products">পণ্যসমূহ</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+      <a href="#gallery">গ্যালারি</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle">ডার্ক মোড</button>
+      <button class="icon-btn" id="cartToggle">কার্ট (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- হিরো ব্যানার -->
+  <section class="hero">
+    <div>
+      <h1>প্রতিদিনের জীবনযাত্রায় আধুনিক ছোঁয়া — ঢাকা</h1>
+      <p>মানসম্মত লাইফস্টাইল পণ্য, দেশীয় কারুশিল্প এবং দৈনন্দিন প্রয়োজনীয় সামগ্রী এখন সরাসরি আপনার দোরগোড়ায়।</p>
+      <a href="#products" class="btn-primary">কেনাকাটা করুন</a>
+    </div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="ঢাকা শপ ব্যানার" style="width:100%;height:360px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);" />
+  </section>
+
+  <!-- পণ্য তালিকা -->
+  <section id="products">
+    <h2 class="section-title">জনপ্রিয় পণ্যসমূহ</h2>
+    <p class="section-subtitle">আমাদের নতুন সংগ্রহে থাকা সেরা পণ্যগুলো দেখুন</p>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- বিজ্ঞাপন সেকশন -->
+  <section class="ad-section" aria-label="বিজ্ঞাপন">
+    <div class="ad-banner">
+      <div>
+        <span class="ad-badge">স্পন্সরড / বিজ্ঞাপন</span>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.2rem;">বিশেষ অফার ও পার্টনার আপডেট</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">বিস্তারিত জানতে নিচের লিংকে ভিজিট করুন।</p>
+      </div>
+      <a href="https://auctionr.org/4/297f2d85f1c785429920b553f385e158" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+        অফার দেখুন
+      </a>
+    </div>
+  </section>
+
+  <!-- আমাদের সম্পর্কে -->
+  <section id="about" class="section-alt">
+    <div class="about-grid">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="ঢাকা সম্পর্কে" />
+      <div>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">ঢাকা সম্পর্কে</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+          নিখুঁত মান, টেকসই ব্যবহার এবং আধুনিক নকশার প্রতি ভালোবাসা থেকে <strong>ঢাকা (Dakha)</strong>-এর যাত্রা শুরু।
+        </p>
+        <p style="color: var(--text-muted);">
+          আমাদের প্রতিটি পণ্য যত্নসহকারে বাছাই ও যাচাই করা হয়, যাতে আপনি পান সেরা মান ও নির্ভরযোগ্য সেবা।
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ছবির গ্যালারি -->
+  <section id="gallery">
+    <h2 class="section-title">ছবির গ্যালারি</h2>
+    <p class="section-subtitle">একনজরে ঢাকার কিছু বিশেষ মুহূর্ত ও পণ্য</p>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="গ্যালারি ১" />
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="গ্যালারি ২" />
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" alt="গ্যালারি ৩" />
+      <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80" alt="গ্যালারি ৪" />
+    </div>
+  </section>
+
+  <!-- যোগাযোগ ফর্ম -->
+  <section id="contact" class="section-alt">
+    <h2 class="section-title">যোগাযোগ করুন</h2>
+    <p class="section-subtitle">অর্ডার বা যেকোনো তথ্য জানতে আমাদের বার্তা পাঠান।</p>
+    <form class="contact-form" id="contactForm">
+      <input type="text" placeholder="আপনার নাম" required />
+      <input type="email" placeholder="আপনার ইমেইল" required />
+      <textarea rows="4" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+      <button type="submit" class="btn-primary">বার্তা পাঠান</button>
+    </form>
+  </section>
+
+  <!-- কার্ট ও চেকআউট ড্রয়ার -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3>আপনার কার্ট ও অর্ডার</h3>
+      <button class="icon-btn" id="closeCart">বন্ধ করুন</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p style="color: var(--text-muted); text-align: center; padding: 1rem 0;">আপনার কার্ট বর্তমানে খালি।</p>
+    </div>
+
+    <div class="order-summary">
+      <div>পণ্য মূল্য: <strong>৳<span id="subtotalAmount">0</span></strong></div>
+      <div>ডেলিভারি এরিয়া: <strong><span id="deliveryZoneLabel">ঢাকার ভেতরে</span></strong></div>
+      <div>ডেলিভারি চার্জ: <strong>৳<span id="deliveryFee">0</span></strong></div>
+      <div style="margin-top: 0.35rem; font-size: 1.05rem; color: var(--primary);">
+        সর্বমোট মূল্য: <strong>৳<span id="cartTotal">0</span></strong>
+      </div>
+    </div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <select id="deliveryZone" required>
+        <option value="inside">ঢাকার ভেতরে ডেলিভারি (৳70)</option>
+        <option value="outside">ঢাকার বাইরে ডেলিভারি (৳130)</option>
+      </select>
+      <input type="text" id="customerName" placeholder="আপনার পূর্ণ নাম *" required />
+      <input type="tel" id="customerPhone" placeholder="মোবাইল নম্বর (যেমন: 017XXXXXXXX) *" required />
+      <textarea id="customerAddress" rows="3" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা (বাড়ি/রোড, এলাকা, জেলা) *" required></textarea>
+      <button type="submit" class="btn-primary" style="width: 100%;">WhatsApp-এ অর্ডার পাঠান</button>
+    </form>
+
+    <div id="orderConfirmation" style="display: none; background: rgba(15, 118, 110, 0.12); border: 1px solid var(--primary); padding: 0.9rem; border-radius: 10px; font-size: 0.92rem;"></div>
+  </aside>
+
+  <!-- ফুটার -->
+  <footer>
+    &copy; ২০২৬ ঢাকা (Dakha)। সর্বস্বত্ব সংরক্ষিত।
+  </footer>
+
+  <script>
+    // এখানে আপনার WhatsApp নম্বর দিন (দেশের কোডসহ, যেমন: 8801712345678)
+    const WHATSAPP_NUMBER = "8801700000000";
+
+    // ডেলিভারি চার্জ (প্রয়োজনমতো পরিবর্তন করুন)
+    const INSIDE_DHAKA_CHARGE = 70;
+    const OUTSIDE_DHAKA_CHARGE = 130;
+
+    const products = [
+      { id: 1, name: "ঢাকা ক্লাসিক হাতঘড়ি", price: 2450, desc: "মিনিমালিস্ট স্টেইনলেস স্টিল ঘড়ি।", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "স্টুডিও ওয়্যারলেস হেডফোন", price: 3200, desc: "স্পষ্ট সাউন্ড ও নয়েজ ক্যান্সেলেশন সুবিধা।", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "হেরিটেজ লেদার ব্যাকপ্যাক", price: 2850, desc: "ল্যাপটপ কম্পার্টমেন্টসহ টেকসই ব্যাগ।", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "আর্টিসান সিরামিক মগ সেট", price: 950, desc: "চা বা কফির জন্য প্রিমিয়াম সিরামিক মগ।", img: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    let cart = [];
+
+    const deliverySelect = document.getElementById("deliveryZone");
+    deliverySelect.options[0].text = `ঢাকার ভেতরে ডেলিভারি (৳${INSIDE_DHAKA_CHARGE})`;
+    deliverySelect.options[1].text = `ঢাকার বাইরে ডেলিভারি (৳${OUTSIDE_DHAKA_CHARGE})`;
+
+    function getDeliveryInfo() {
+      const isInside = deliverySelect.value === "inside";
+      return {
+        label: isInside ? "ঢাকার ভেতরে" : "ঢাকার বাইরে",
+        charge: isInside ? INSIDE_DHAKA_CHARGE : OUTSIDE_DHAKA_CHARGE
+      };
+    }
+
+    const productGrid = document.getElementById("productGrid");
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" />
+        <div class="product-info">
+          <div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="product-footer">
+            <span class="price">৳${p.price}</span>
+            <button class="btn-primary" onclick="addToCart(${p.id})">কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      `;
+      productGrid.appendChild(card);
+    });
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      document.getElementById("orderConfirmation").style.display = "none";
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const cartItems = document.getElementById("cartItems");
+      const delivery = getDeliveryInfo();
+      document.getElementById("deliveryZoneLabel").textContent = delivery.label;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 1rem 0;">আপনার কার্ট বর্তমানে খালি।</p>`;
+        document.getElementById("subtotalAmount").textContent = 0;
+        document.getElementById("deliveryFee").textContent = 0;
+        document.getElementById("cartTotal").textContent = 0;
+        return;
+      }
+
+      cartItems.innerHTML = "";
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        subtotal += item.price;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div>
+            <strong>${item.name}</strong><br/>
+            <small>৳${item.price}</small>
+          </div>
+          <button class="icon-btn" onclick="removeFromCart(${index})">বাদ দিন</button>
+        `;
+        cartItems.appendChild(div);
+      });
+
+      const total = subtotal + delivery.charge;
+      document.getElementById("subtotalAmount").textContent = subtotal;
+      document.getElementById("deliveryFee").textContent = delivery.charge;
+      document.getElementById("cartTotal").textContent = total;
+    }
+
+    deliverySelect.addEventListener("change", updateCart);
+
+    document.getElementById("checkoutForm").onsubmit = (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("অনুগ্রহ করে আগে কার্টে অন্তত একটি পণ্য যোগ করুন।");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const delivery = getDeliveryInfo();
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      const total = subtotal + delivery.charge;
+
+      const itemLines = cart
+        .map((item, idx) => `${idx + 1}. ${item.name} — ৳${item.price}`)
+        .join("\n");
+
+      const message =
+        `নতুন অর্ডার — ঢাকা (Dakha)\n` +
+        `------------------------\n` +
+        `নাম: ${name}\n` +
+        `মোবাইল: ${phone}\n` +
+        `ঠিকানা: ${address}\n` +
+        `ডেলিভারি এরিয়া: ${delivery.label}\n\n` +
+        `পণ্যসমূহ:\n${itemLines}\n\n` +
+        `পণ্য মূল্য: ৳${subtotal}\n` +
+        `ডেলিভারি চার্জ (${delivery.label}): ৳${delivery.charge}\n` +
+        `সর্বমোট মূল্য: ৳${total}`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank");
+
+      const conf
